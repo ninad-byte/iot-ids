@@ -1,0 +1,42 @@
+{
+  "bundle_size_mb": 8.765,
+  "results": [
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9953375,
+      "precision": 0.9998327737686361,
+      "recall": 0.9953896985375099,
+      "f1_score": 0.9976062891063693,
+      "false_positive_rate": 0.006792058516196447,
+      "roc_auc": 0.9994195572649301,
+      "pr_auc": 0.9999858613399843,
+      "latency_ms_per_flow": 0.0005041994751081802,
+      "zero_day_recall": 1.0
+    },
+    {
+      "model": "Isolation Forest",
+      "accuracy": 0.9764125,
+      "precision": 0.99986879911833,
+      "recall": 0.9759624004302948,
+      "f1_score": 0.9877709730728104,
+      "false_positive_rate": 0.00522466039707419,
+      "roc_auc": 0.9949851864692443,
+      "pr_auc": 0.9998195594319199,
+      "latency_ms_per_flow": 0.0031377473998873027,
+      "zero_day_recall": 0.99407231772377
+    },
+    {
+      "model": "Hybrid (RF + IF)",
+      "accuracy": 0.9953625,
+      "precision": 0.9998327780707734,
+      "recall": 0.9954153113234127,
+      "f1_score": 0.9976191545752662,
+      "false_positive_rate": 0.006792058516196447,
+      "roc_auc": 0.9984772904380994,
+      "pr_auc": 0.9999629893066458,
+      "latency_ms_per_flow": 0.003505716662039049,
+      "zero_day_recall": 1.0
+    }
+  ],
+  "recommendation": "Recommended Architecture: Two-Stage Hybrid (RF + IF) at the IoT Gateway/Edge.\n- Random Forest achieves 0.998 F1 with 0.68% FPR on known attacks.\n- Isolation Forest achieves 0.988 F1 with 0.52% FPR without needing attack labels.\n- On unseen zero-day attacks, Random Forest recalled 100.0%, Isolation Forest recalled 99.4%, and Hybrid recalled 100.0% at 0.68% FPR.\n- Pair the Hybrid engine with the WindowedAlertEngine (e.g., 3+ hits in 10s) and run in Shadow/Monitor mode before enabling automated blocking."
+}

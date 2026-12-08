@@ -1,0 +1,30 @@
+services:
+  iot-ids-monitor:
+    build: .
+    container_name: iot-ids-monitor
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./data:/app/data:ro
+    environment:
+      - IOT_IDS_BUNDLE=/app/models/ids_bundle.joblib
+      - IOT_IDS_REPORTS=/app/reports
+      - RETRAIN_ON_START=false
+      # To train on a public CSV placed in ./data/, uncomment below:
+      # - IOT_IDS_CSV=/app/data/ciciot2023.csv
+      # - IOT_IDS_LABEL_COL=label
+    restart: unless-stopped
+
+  iot-ids-test:
+    build: .
+    profiles: ["test"]
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+    depends_on:
+      iot-ids-monitor:
+        condition: service_healthy
+    command: >
+      sh -c "pytest -v && python -m iot_ids.traffic_simulator --bundle /app/models/ids_bundle.joblib"
